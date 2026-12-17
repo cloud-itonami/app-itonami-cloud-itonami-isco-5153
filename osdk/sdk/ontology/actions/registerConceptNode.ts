@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace proposeRobotMaintenance {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activityType: {
-      displayName: 'ActivityType';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    completedAt: {
-      displayName: 'CompletedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,29 +59,35 @@ export namespace proposeRobotMaintenance {
       nullable: false;
       type: 'string';
     };
-    recordId: {
-      displayName: 'RecordId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    riskScore: {
-      displayName: 'RiskScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    robotId: {
-      displayName: 'RobotId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    tenantNotified: {
-      displayName: 'TenantNotified';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,16 @@ export namespace proposeRobotMaintenance {
   };
 
   /**
-   * Allows the inspection robot to propose a maintenance activity, which is then routed to the Caretaker Governor for gating review before execution.
+   * Deterministically register a ISCO-5153 concept node from the official codebook.
    */
   export interface Params {
-    readonly activityType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +123,15 @@ export namespace proposeRobotMaintenance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly recordId: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly riskScore: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly robotId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tenantNotified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace proposeRobotMaintenance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Allows the inspection robot to propose a maintenance activity, which is then routed to the Caretaker Governor for gating review before execution.
+     * Deterministically register a ISCO-5153 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: proposeRobotMaintenance.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<proposeRobotMaintenance.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Allows the inspection robot to propose a maintenance activity, which is then routed to the Caretaker Governor for gating review before execution.
+ * Deterministically register a ISCO-5153 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} activityType
- * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} recordId
- * @param {ActionParam.PrimitiveType<"double">} riskScore
- * @param {ActionParam.PrimitiveType<"string">} [robotId]
- * @param {ActionParam.PrimitiveType<"boolean">} [tenantNotified]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface proposeRobotMaintenance extends ActionDefinition<proposeRobotMaintenance.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'proposeRobotMaintenance';
-    description: 'Allows the inspection robot to propose a maintenance activity, which is then routed to the Caretaker Governor for gating review before execution.';
-    displayName: 'Propose Robot Maintenance';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-5153 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      MaintenanceRecord: {
+      Isco5153ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: proposeRobotMaintenance.ParamsDefinition;
-    rid: 'ri.action.propose-robot-maintenance';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'propose-robot-maintenance';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: proposeRobotMaintenance.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'proposeRobotMaintenance';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'propose-robot-maintenance';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const proposeRobotMaintenance: proposeRobotMaintenance = {
-  apiName: 'proposeRobotMaintenance',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'propose-robot-maintenance',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

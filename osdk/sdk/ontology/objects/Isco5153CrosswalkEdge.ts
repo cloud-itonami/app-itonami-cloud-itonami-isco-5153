@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InspectionRobot } from './InspectionRobot.js';
-import type { TenantServiceAgreement } from './TenantServiceAgreement.js';
+import type { Isco5153ConceptNode } from './Isco5153ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CaretakerPractice {
+export namespace Isco5153CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeServiceAgreements'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'licenseExpiry'
-    | 'practiceId'
-    | 'practiceName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedRobots: InspectionRobot.ObjectSet;
-    readonly heldAgreements: TenantServiceAgreement.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco5153ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveServiceAgreements'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeServiceAgreements: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,27 +82,33 @@ export namespace CaretakerPractice {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'MappingRelation'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseExpiry'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly licenseExpiry: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PracticeId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly practiceId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PracticeName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly practiceName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,35 +124,35 @@ export namespace CaretakerPractice {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CaretakerPractice, CaretakerPractice.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5153CrosswalkEdge, Isco5153CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CaretakerPractice.Props = keyof CaretakerPractice.Props,
-  > = $Osdk.Instance<CaretakerPractice, OPTIONS, K>;
+    K extends keyof Isco5153CrosswalkEdge.Props = keyof Isco5153CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco5153CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CaretakerPractice.Props = keyof CaretakerPractice.Props,
+    K extends keyof Isco5153CrosswalkEdge.Props = keyof Isco5153CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CaretakerPractice extends $ObjectTypeDefinition {
+export interface Isco5153CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CaretakerPractice';
-  primaryKeyApiName: 'practiceId';
+  apiName: 'Isco5153CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CaretakerPractice.ObjectSet;
-    props: CaretakerPractice.Props;
-    linksType: CaretakerPractice.Links;
-    strictProps: CaretakerPractice.StrictProps;
-    requiredProps: 'practiceId';
-    apiName: 'CaretakerPractice';
-    description: 'An independent building caretaker business entity that owns maintenance records, safety logs, and tenant-facing service agreements.';
-    displayName: 'Caretaker Practice';
+    objectSet: Isco5153CrosswalkEdge.ObjectSet;
+    props: Isco5153CrosswalkEdge.Props;
+    linksType: Isco5153CrosswalkEdge.Links;
+    strictProps: Isco5153CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco5153CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-5153 concepts to external registries.';
+    displayName: 'ISCO-5153 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,31 +160,42 @@ export interface CaretakerPractice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRobots: $ObjectMetadata.Link<InspectionRobot, true>;
-      heldAgreements: $ObjectMetadata.Link<TenantServiceAgreement, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco5153ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'practiceId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveServiceAgreements'
+       *   display name: 'CanonicalTargetId'
        */
-      activeServiceAgreements: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,27 +217,33 @@ export interface CaretakerPractice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'MappingRelation'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseExpiry'
+       *   display name: 'OntologyVerificationState'
        */
-      licenseExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PracticeId'
+       *   display name: 'RepositoryAnchorId'
        */
-      practiceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PracticeName'
+       *   display name: 'TargetConceptCode'
        */
-      practiceName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,21 +257,21 @@ export interface CaretakerPractice extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CaretakerPractice';
+    rid: 'ri.Isco5153CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'practiceId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CaretakerPractice = {
+export const Isco5153CrosswalkEdge = {
   type: 'object',
-  apiName: 'CaretakerPractice',
+  apiName: 'Isco5153CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'practiceId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CaretakerPractice',
+    rid: 'ri.Isco5153CrosswalkEdge',
   },
-} satisfies CaretakerPractice & { internalDoNotUseMetadata: { rid: string } } as CaretakerPractice;
+} satisfies Isco5153CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco5153CrosswalkEdge;

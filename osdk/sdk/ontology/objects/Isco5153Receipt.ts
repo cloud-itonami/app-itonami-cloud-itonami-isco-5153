@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MaintenanceRecord } from './MaintenanceRecord.js';
+import type { Isco5153SchemeEntry } from './Isco5153SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafetyLog {
+export namespace Isco5153Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorDecision'
-    | 'incidentSeverity'
-    | 'logEntryId'
-    | 'loggedAt'
-    | 'recordId'
-    | 'requiresFollowUp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly originatingRecord: $SingleLinkAccessor<MaintenanceRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco5153SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +70,39 @@ export namespace SafetyLog {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorDecision'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorDecision: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IncidentSeverity'
+     *   display name: 'ReceiptId'
      */
-    readonly incidentSeverity: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LogEntryId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly logEntryId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoggedAt'
+     *   display name: 'RootCid'
      */
-    readonly loggedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly recordId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresFollowUp'
+     *   display name: 'StorageBackend'
      */
-    readonly requiresFollowUp: $PropType['boolean'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace SafetyLog {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafetyLog, SafetyLog.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5153Receipt, Isco5153Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyLog.Props = keyof SafetyLog.Props,
-  > = $Osdk.Instance<SafetyLog, OPTIONS, K>;
+    K extends keyof Isco5153Receipt.Props = keyof Isco5153Receipt.Props,
+  > = $Osdk.Instance<Isco5153Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyLog.Props = keyof SafetyLog.Props,
+    K extends keyof Isco5153Receipt.Props = keyof Isco5153Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafetyLog extends $ObjectTypeDefinition {
+export interface Isco5153Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafetyLog';
-  primaryKeyApiName: 'logEntryId';
+  apiName: 'Isco5153Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafetyLog.ObjectSet;
-    props: SafetyLog.Props;
-    linksType: SafetyLog.Links;
-    strictProps: SafetyLog.StrictProps;
-    requiredProps: 'logEntryId';
-    apiName: 'SafetyLog';
-    description: 'An immutable audit-ledger entry recording safety-relevant events, incidents, and governor decisions for a building.';
-    displayName: 'Safety Log';
+    objectSet: Isco5153Receipt.ObjectSet;
+    props: Isco5153Receipt.Props;
+    linksType: Isco5153Receipt.Links;
+    strictProps: Isco5153Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco5153Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-5153.';
+    displayName: 'ISCO-5153 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface SafetyLog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingRecord: $ObjectMetadata.Link<MaintenanceRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco5153SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'logEntryId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +205,39 @@ export interface SafetyLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorDecision'
+       *   display name: 'OntologyVerificationState'
        */
-      governorDecision: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IncidentSeverity'
+       *   display name: 'ReceiptId'
        */
-      incidentSeverity: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LogEntryId'
+       *   display name: 'RepositoryAnchorId'
        */
-      logEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoggedAt'
+       *   display name: 'RootCid'
        */
-      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'SchemeEntryId'
        */
-      recordId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresFollowUp'
+       *   display name: 'StorageBackend'
        */
-      requiresFollowUp: $PropertyDef<'boolean', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface SafetyLog extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SafetyLog';
+    rid: 'ri.Isco5153Receipt';
     status: 'ACTIVE';
-    titleProperty: 'logEntryId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafetyLog = {
+export const Isco5153Receipt = {
   type: 'object',
-  apiName: 'SafetyLog',
+  apiName: 'Isco5153Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'logEntryId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafetyLog',
+    rid: 'ri.Isco5153Receipt',
   },
-} satisfies SafetyLog & { internalDoNotUseMetadata: { rid: string } } as SafetyLog;
+} satisfies Isco5153Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco5153Receipt;
